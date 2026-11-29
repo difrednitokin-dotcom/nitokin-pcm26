@@ -69,13 +69,13 @@ function render(key){
 }
 function show(key){active=key;render(key);if(!modal.open)modal.showModal();$("modal-body").scrollTop=0}
 document.querySelectorAll("[data-open]").forEach(el=>el.addEventListener("click",()=>show(el.dataset.open)));
-$("close").addEventListener("click",()=>modal.close());
+$("modal-close").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(modal.open)modal.close()});
 modal.addEventListener("click",e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 modal.addEventListener("close",()=>{active="";if(location.hash)history.replaceState(null,"",location.pathname+location.search)});
 function renderShot(){if(!shots.length)return;$("large-image").src=shots[shotIndex];$("viewer-count").textContent=(shotIndex+1)+" / "+shots.length}
 function openViewer(i){shotIndex=i;renderShot();if(!viewer.open)viewer.showModal()}
 function step(n){if(shots.length){shotIndex=(shotIndex+n+shots.length)%shots.length;renderShot()}}
-$("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));$("viewer-close").addEventListener("click",()=>viewer.close());viewer.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+$("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));$("viewer-close").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(viewer.open)viewer.close()});viewer.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 viewer.addEventListener("click",e=>{if(e.target===viewer){const r=viewer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close()}});
 function safeGithub(url){try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="github.com"&&u.pathname.startsWith("/"+owner+"/")}catch{return false}}
 async function refresh(key){
