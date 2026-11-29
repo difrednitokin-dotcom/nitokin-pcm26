@@ -1,6 +1,5 @@
 "use strict";
 const owner="difrednitokin-dotcom", github="https://github.com/"+owner, reddit="https://www.reddit.com/r/procyclingmanager/comments/1y7rxix/i_created_a_free_pcm_26_trainer_career_editor/", zog="https://forum.zoneofgames.ru/topic/84726-pro-cycling-manager-26/";
-const playground="https://www.playground.ru/pro_cycling_manager_26/file/pro_cycling_manager_26_rusifikator_teksta_i_interfejsa-1894706";
 const $=id=>document.getElementById(id);
 const modal=$("modal"),viewer=$("viewer");
 const t=(ru,en)=>language==="ru"?ru:en;
@@ -50,10 +49,9 @@ function render(key){
  body+='<p class="note">'+t("Проверенная сборка: 1.11.3.694 (26323369). Неизвестные DLL могут блокировать запись. TTT, командные функции и расширенные операции CDB экспериментальны. Только одиночная игра.","Tested build: 1.11.3.694 (26323369). Unknown DLLs may block live writes. TTT, team controls and advanced CDB operations are experimental. Single-player only.")+'</p>';
  body+='<p><a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2 Runtime</a></p>';
  }
- if(ru){body+=title(t("Другие источники","Other sources"))+'<div class="link-list">'+link(playground,"PlayGround.ru")+link(zog,"Zone of Games")+'</div>';if(/^[a-f0-9]{64}$/i.test(d.hash)){body+='<div class="verify"><div class="verify-title">'+icons("shield-check")+t("SHA-256 опубликована","SHA-256 published")+'</div><p>'+t("Отчёт антивирусной проверки можно открыть по контрольной сумме файла. Результат VirusTotal не подтверждён независимо.","Open the antivirus report using the file checksum. VirusTotal results have not been independently verified.")+'</p>'+link("https://www.virustotal.com/gui/file/"+d.hash,t("Проверить на VirusTotal","Check on VirusTotal"),"external")+'</div>';}}
  body+=title(t("Проверка файла","File verification"))+para(d.file+" · "+(d.size/1048576).toFixed(2)+" MiB")+(d.hash?'<div class="check">SHA-256: '+esc(d.hash)+'</div>':'');
  body+=para(t("Проверяйте происхождение файла и контрольную сумму. Не отключайте защиту Windows.","Verify file origin and checksum. Do not disable Windows protection."));
- foot=link(d.download,t("Скачать EXE","Download EXE"),"download",true)+link(d.url,t("Релиз GitHub","GitHub release"),"github")+(ru?link(playground,"PlayGround"):link(github+"/"+d.repo+"/issues",t("Сообщить об ошибке","Report a bug")));
+ foot=link(d.download,t("Скачать EXE","Download EXE"),"download",true)+link(d.url,t("Релиз GitHub","GitHub release"),"github")+(ru?link(zog,"Zone of Games"):link(github+"/"+d.repo+"/issues",t("Сообщить об ошибке","Report a bug")));
  }else if(key==="future"||key==="feedback"){
  heading=key==="future"?t("Будущие проекты","Future projects"):t("Ваши предложения","Your feedback");
  body=para(t("Если вам нравится наша работа, поддержите проект звездой на GitHub или оставьте отзыв. Какие версии PCM и какие инструменты вам нужны?","If you enjoy our work, support it with a GitHub star or leave feedback. Which PCM games and tools would you like next?"));
