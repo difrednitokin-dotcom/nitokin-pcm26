@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://difrednitokin-dotcom.github.io/nitokin-pcm26/sitemap.xml
