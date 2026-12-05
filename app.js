@@ -33,7 +33,7 @@ function render(key){
  let body="",foot="",heading="";
  if(key==="russian"||key==="trainer"){
  const d=data[key],ru=key==="russian";
- const available17=ru&&/^v?1\.7(?:$|[.-])/.test(d.tag);
+ const available17=ru&&(/^v?1\.(?:[7-9]|\d{2,})(?:$|[.-])/.test(d.tag)||/^v?[2-9]\d*\./.test(d.tag));
  heading=ru?t("PCM 26 Русификатор","PCM 26 Russian Localization"):"PCM 26 Trainer & Career Editor";
  body='<div class="meta"><span>'+esc(ru?"v1.7":d.tag)+(d.beta?' · Beta':'')+'</span><span>Windows 10 / 11 x64</span><span>'+t("Бесплатно","Free")+'</span>'+(d.count===null?'':'<span>'+d.count+' '+t("скачиваний","downloads")+'</span>')+'</div>';
  if(ru){
@@ -46,7 +46,7 @@ function render(key){
  body+=title(t("Авторы","Credits"))+para(t("Разработчик: Tin Niko. Над переводом работали Tin Niko и русскоязычное велосообщество PCM USSR.","Developer: Tin Niko. Translation: Tin Niko and the Russian-speaking cycling community PCM USSR."));
  body+='<div class="link-list">'+link("https://t.me/Tinnikos","Telegram · Tin Niko")+link("https://pcm-online.net.ru/","PCM USSR")+link("https://www.youtube.com/@pcmussr7123","YouTube · PCM USSR")+link("https://www.youtube.com/@NikiChiki19","YouTube · NikiChiki")+'</div>';
  body+=title(t("Скриншоты","Screenshots"))+(d.updatedGallery?para(t("Скриншоты из тестирования v1.7.","Screenshots from v1.7 testing.")):!isV17?para(t("Скриншоты предыдущей версии.","Screenshots from the previous version.")):"")+gallery(d);
- body+=title(t("Установка v1.7","v1.7 installation"))+list(t(["Скачайте EXE v1.7 после публикации, полностью закройте игру.","Запустите установщик, выберите копию игры и проверьте совместимость.","Установите перевод, запустите игру и выберите русский язык (датский слот).","Для удаления закройте игру и нажмите «Удалить русификатор». Оригинальные файлы будут восстановлены из проверенных резервных копий."],["Download v1.7 EXE when published and exit the game.","Run the installer, select the game installation and check compatibility.","Install the translation, launch the game and select Russian (Danish slot).","To remove it, exit the game and use the uninstall option. Original files are restored from verified backups."]),true);
+ body+=title(t("Установка v1.7","v1.7 installation"))+list(t([isV17?"Скачайте EXE v1.7 и полностью закройте игру.":"Скачайте EXE v1.7 после публикации, полностью закройте игру.","Запустите установщик, выберите копию игры и проверьте совместимость.","Установите перевод, запустите игру и выберите русский язык (датский слот).","Для удаления закройте игру и нажмите «Удалить русификатор». Оригинальные файлы будут восстановлены из проверенных резервных копий."],[isV17?"Download v1.7 EXE and exit the game.":"Download v1.7 EXE when published and exit the game.","Run the installer, select the game installation and check compatibility.","Install the translation, launch the game and select Russian (Danish slot).","To remove it, exit the game and use the uninstall option. Original files are restored from verified backups."]),true);
  body+=para(t("Для v1.7 нужен Microsoft Edge WebView2 Evergreen Runtime; .NET, Node.js и Python для запуска не требуются.","v1.7 requires Microsoft Edge WebView2 Evergreen Runtime; .NET, Node.js and Python are not required at runtime."));
  body+='<p><a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2 Runtime</a></p>';
  }else{
@@ -94,8 +94,9 @@ async function refresh(key){
  const release=releases.find(r=>!r.draft&&Array.isArray(r.assets)&&r.assets.some(a=>/\.exe$/i.test(a.name)&&safeGithub(a.browser_download_url)));
  if(!release)return;const a=release.assets.find(a=>/\.exe$/i.test(a.name)&&safeGithub(a.browser_download_url));
  if(!safeGithub(release.html_url))return;
+ if(key==="russian"&&d.tag==="v1.7"&&!/^v?1\.7(?:$|[.-])/.test(release.tag_name))return;
  d.tag=release.tag_name;d.file=a.name;d.size=a.size;d.hash=(a.digest||"").replace(/^sha256:/,"");d.url=release.html_url;d.download=a.browser_download_url;d.count=Number.isFinite(a.download_count)?a.download_count:null;d.beta=key==="trainer"?Boolean(release.prerelease||/^v?0\./.test(d.tag)):Boolean(release.prerelease);
- if(key==="russian"){const source=release.assets.find(a=>/build.*\.zip$|source.*\.zip$/i.test(a.name)&&safeGithub(a.browser_download_url));d.source=source?source.browser_download_url:null;}
+ if(key==="russian"){const source=release.assets.find(a=>/build.*\.zip$|source.*\.zip$/i.test(a.name)&&safeGithub(a.browser_download_url));d.source=source?source.browser_download_url:(release.tag_name==="v1.7"?d.source:null);}
  const found=[...String(release.body||"").matchAll(/https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+/gi)].map(m=>m[0]);if(found.length&&!d.updatedGallery)d.images=[...new Set(found)];
  if(key==="russian"){$("russian-version").textContent="v1.7";$("russian-version").title="Download: "+d.tag;}else $(key+"-version").textContent=(d.beta?"Beta / ":"")+d.tag;
  if(modal.open&&active===key&&!viewer.open)render(key);
