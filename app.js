@@ -33,8 +33,9 @@ function render(key){
  let body="",foot="",heading="";
  if(key==="russian"||key==="trainer"){
  const d=data[key],ru=key==="russian";
+ const available17=ru&&/^v?1\.7(?:$|[.-])/.test(d.tag);
  heading=ru?t("PCM 26 Русификатор","PCM 26 Russian Localization"):"PCM 26 Trainer & Career Editor";
- body='<div class="meta"><span>'+esc(d.tag)+(d.beta?' · Beta':'')+'</span><span>Windows 10 / 11 x64</span><span>'+t("Бесплатно","Free")+'</span>'+(d.count===null?'':'<span>'+d.count+' '+t("скачиваний","downloads")+'</span>')+'</div>';
+ body='<div class="meta"><span>'+esc(ru?"v1.7":d.tag)+(d.beta?' · Beta':'')+'</span><span>Windows 10 / 11 x64</span><span>'+t("Бесплатно","Free")+'</span>'+(d.count===null?'':'<span>'+d.count+' '+t("скачиваний","downloads")+'</span>')+'</div>';
  if(ru){
  const isV17=/^v?1\.7(?:$|[.-])/.test(d.tag)||/^v?1\.(?:[89]|\d{2,})(?:$|[.-])/.test(d.tag)||/^v?[2-9]\d*\./.test(d.tag);
  body+=para(t("Неофициальная русская локализация Pro Cycling Manager 26 от SST Ξ NITOKIN.","Unofficial Russian localization of Pro Cycling Manager 26 by SST Ξ NITOKIN."));
@@ -44,7 +45,7 @@ function render(key){
  body+=para(t("Steam и пиратские версии указанных сборок при совпадении контрольных сумм. Patch 7/8 проверены на предыдущих сборках v1.7; Patch 6 использует общий профиль. При несовпадении исходных ресурсов меню устанавливается только перевод.","Steam and non-Steam copies of the listed builds with matching checksums. Patch 7/8 were tested on earlier v1.7 builds; Patch 6 shares the profile. Unverified menu resources trigger translation-only mode."));
  body+=title(t("Авторы","Credits"))+para(t("Разработчик: Tin Niko. Над переводом работали Tin Niko и русскоязычное велосообщество PCM USSR.","Developer: Tin Niko. Translation: Tin Niko and the Russian-speaking cycling community PCM USSR."));
  body+='<div class="link-list">'+link("https://t.me/Tinnikos","Telegram · Tin Niko")+link("https://pcm-online.net.ru/","PCM USSR")+link("https://www.youtube.com/@pcmussr7123","YouTube · PCM USSR")+link("https://www.youtube.com/@NikiChiki19","YouTube · NikiChiki")+'</div>';
- body+=title(t("Скриншоты","Screenshots"))+(!isV17?para(t("Скриншоты предыдущей версии.","Screenshots from the previous version.")):"")+gallery(d);
+ body+=title(t("Скриншоты","Screenshots"))+(d.updatedGallery?para(t("Скриншоты из тестирования v1.7.","Screenshots from v1.7 testing.")):!isV17?para(t("Скриншоты предыдущей версии.","Screenshots from the previous version.")):"")+gallery(d);
  body+=title(t("Установка v1.7","v1.7 installation"))+list(t(["Скачайте EXE v1.7 после публикации, полностью закройте игру.","Запустите установщик, выберите копию игры и проверьте совместимость.","Установите перевод, запустите игру и выберите русский язык (датский слот).","Для удаления закройте игру и нажмите «Удалить русификатор». Оригинальные файлы будут восстановлены из проверенных резервных копий."],["Download v1.7 EXE when published and exit the game.","Run the installer, select the game installation and check compatibility.","Install the translation, launch the game and select Russian (Danish slot).","To remove it, exit the game and use the uninstall option. Original files are restored from verified backups."]),true);
  body+=para(t("Для v1.7 нужен Microsoft Edge WebView2 Evergreen Runtime; .NET, Node.js и Python для запуска не требуются.","v1.7 requires Microsoft Edge WebView2 Evergreen Runtime; .NET, Node.js and Python are not required at runtime."));
  body+='<p><a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2 Runtime</a></p>';
@@ -56,9 +57,9 @@ function render(key){
  body+='<p class="note">'+(d.tag==="v0.9.3"||d.tag==="v0.9.4"?t("Текущий релиз рассчитан на 1.11.3.694 (26323369). Patch 8 не поддерживается этим файлом; v0.9.5 Preview ещё не опубликован.", "Current release targets 1.11.3.694 (26323369). This file does not support Patch 8; v0.9.5 Preview is not published yet."):t("Проверьте совместимость по описанию релиза. Для v0.9.5 Preview профиль Patch 8 адаптирован статически; необходимы игровые тесты. Неизвестный код блокируется.","Check the release notes for compatibility. v0.9.5 Preview includes a statically adapted Patch 8 profile; in-game testing is required. Unknown code is blocked."))+' '+t("Только одиночная игра.","Single-player only.")+'</p>';
  body+='<p><a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Microsoft Edge WebView2 Runtime</a></p>';
  }
- body+=title(t("Проверка файла","File verification"))+para(d.file+" · "+(d.size/1048576).toFixed(2)+" MiB")+(d.hash?'<div class="check">SHA-256: '+esc(d.hash)+'</div>':'');
+ body+=title(ru&&!available17?t("Проверка доступного EXE "+d.tag,"Available EXE "+d.tag+" verification"):t("Проверка файла","File verification"))+para(d.file+" · "+(d.size/1048576).toFixed(2)+" MiB")+(d.hash?'<div class="check">SHA-256: '+esc(d.hash)+'</div>':'');
  body+=para(t("Проверяйте происхождение файла и контрольную сумму. Не отключайте защиту Windows.","Verify file origin and checksum. Do not disable Windows protection."));
- foot=link(d.download,ru?t("Скачать EXE "+d.tag,"Download EXE "+d.tag):t("Скачать EXE","Download EXE"),"download",true)+link(d.url,t("Релиз GitHub","GitHub release"),"github")+(ru?link(zog,"Zone of Games"):link(github+"/"+d.repo+"/issues",t("Сообщить об ошибке","Report a bug")));
+ foot=(ru&&!available17?link(github+"/"+d.repo+"/releases",t("Все релизы","All releases"),"github",true)+link(d.download,t("Старый EXE "+d.tag,"Previous EXE "+d.tag),"download"):link(d.download,ru?t("Скачать EXE "+d.tag,"Download EXE "+d.tag):t("Скачать EXE","Download EXE"),"download",true)+link(d.url,t("Релиз GitHub","GitHub release"),"github"))+(ru&&d.source?link(d.source,t("Проект для сборки","Build project"),"download"):"")+(ru?link(zog,"Zone of Games"):link(github+"/"+d.repo+"/issues",t("Сообщить об ошибке","Report a bug")));
  }else if(key==="future"||key==="feedback"){
  heading=key==="future"?t("Будущие проекты","Future projects"):t("Ваши предложения","Your feedback");
  body=para(t("Если вам нравится наша работа, поддержите проект звездой на GitHub или оставьте отзыв. Какие версии PCM и какие инструменты вам нужны?","If you enjoy our work, support it with a GitHub star or leave feedback. Which PCM games and tools would you like next?"));
@@ -94,10 +95,23 @@ async function refresh(key){
  if(!release)return;const a=release.assets.find(a=>/\.exe$/i.test(a.name)&&safeGithub(a.browser_download_url));
  if(!safeGithub(release.html_url))return;
  d.tag=release.tag_name;d.file=a.name;d.size=a.size;d.hash=(a.digest||"").replace(/^sha256:/,"");d.url=release.html_url;d.download=a.browser_download_url;d.count=Number.isFinite(a.download_count)?a.download_count:null;d.beta=key==="trainer"?Boolean(release.prerelease||/^v?0\./.test(d.tag)):Boolean(release.prerelease);
- const found=[...String(release.body||"").matchAll(/https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+/gi)].map(m=>m[0]);if(found.length)d.images=[...new Set(found)];
- $(key+"-version").textContent=(d.beta?"Beta / ":"")+d.tag;
+ if(key==="russian"){const source=release.assets.find(a=>/build.*\.zip$|source.*\.zip$/i.test(a.name)&&safeGithub(a.browser_download_url));d.source=source?source.browser_download_url:null;}
+ const found=[...String(release.body||"").matchAll(/https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+/gi)].map(m=>m[0]);if(found.length&&!d.updatedGallery)d.images=[...new Set(found)];
+ if(key==="russian"){$("russian-version").textContent="v1.7";$("russian-version").title="Download: "+d.tag;}else $(key+"-version").textContent=(d.beta?"Beta / ":"")+d.tag;
  if(modal.open&&active===key&&!viewer.open)render(key);
  }catch{/* Static release links remain available if API is unavailable. */}
 }
 setLanguage();if(["russian","trainer","future","feedback","releases"].includes(location.hash.slice(1)))show(location.hash.slice(1));
-refresh("russian");refresh("trainer");
+async function localRelease(){
+ const d=data.russian;
+ try{
+  const res=await fetch("./localization-release.json",{cache:"no-cache"});if(!res.ok)return;
+  const m=await res.json();
+  if(m.tag!=="v1.7"||!safeGithub(m.download)||!safeGithub(m.url)||!safeGithub(m.source)||!/^PCM26[^/]*\.exe$/i.test(m.file)||!Number.isFinite(m.size)||! /^[a-f0-9]{64}$/i.test(m.hash))return;
+  Object.assign(d,{tag:m.tag,file:m.file,size:m.size,hash:m.hash,url:m.url,download:m.download,source:m.source,beta:false});
+  if(Array.isArray(m.images)&&m.images.length&&m.images.every(x=>/^assets\/localization-v1\.7\/[a-z0-9-]+\.webp$/.test(x))){d.images=m.images;d.updatedGallery=true;}
+  $("russian-version").title="Download: "+d.tag;
+  if(modal.open&&active==="russian"&&!viewer.open)render(active);
+ }catch{}
+}
+localRelease().then(()=>refresh("russian"));refresh("trainer");
