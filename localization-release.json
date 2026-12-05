@@ -1,10 +1,14 @@
 {
-  "tag": "v1.7",
-  "file": "PCM26_NITOKIN_RU_Setup_v1.7.exe",
-  "size": 35455111,
-  "hash": "14cf57c1fea7f04e3c0d553cb00c1ee09fce67a752ccb2c0af9d316bf9ae6b9b",
-  "url": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/tag/v1.7",
-  "download": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/download/v1.7/PCM26_NITOKIN_RU_Setup_v1.7.exe",
-  "source": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/download/v1.7/PCM26_RU_v1.7_Build.zip",
-  "images": []
+    "download":  "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/download/v1.7/PCM26_NITOKIN_RU_Setup_v1.7.exe",
+    "file":  "PCM26_NITOKIN_RU_Setup_v1.7.exe",
+    "tag":  "v1.7",
+    "url":  "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/tag/v1.7",
+    "source":  "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/download/v1.7/PCM26_RU_v1.7_Build.zip",
+    "images":  [
+                   "assets/localization-v1.7/installer.webp",
+                   "assets/localization-v1.7/main-menu.webp",
+                   "assets/localization-v1.7/credits.webp"
+               ],
+    "size":  35455111,
+    "hash":  "14cf57c1fea7f04e3c0d553cb00c1ee09fce67a752ccb2c0af9d316bf9ae6b9b"
 }
