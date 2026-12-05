@@ -7,8 +7,8 @@ let language="ru",active="",shots=[],shotIndex=0;
 try{if(localStorage.getItem("pcm-language")==="en")language="en"}catch{}
 const pic=id=>"https://github.com/user-attachments/assets/"+id;
 const data={
- russian:{repo:"sst-nitokin-pcm26-russian",tag:"v1.7",file:"PCM26_NITOKIN_RU_Setup_v1.7.exe",size:35455111,hash:"14cf57c1fea7f04e3c0d553cb00c1ee09fce67a752ccb2c0af9d316bf9ae6b9b",source:"https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/download/v1.7/PCM26_RU_v1.7_Build.zip",beta:false,images:["95f37211-a73a-46da-a0a8-b3d5c96c5e2f","c06440ce-9b3d-4354-b7d0-3bb7df1ee7b0","84fc0465-c6c8-4d97-bac3-7188ffcf763e"].map(pic)},
- trainer:{repo:"sst-nitokin-pcm26-trainer",tag:"v0.9.4",file:"PCM26_Trainer.exe",size:19985284,hash:"695bc119e4bf2fdbb561e94355bf85865aba2af8eaa366a2b2fcd9b964190e50",beta:true,images:["80a1511d-af25-439f-905c-4c44ef69d980","67d2f2d1-d499-4862-9f58-ed1e17178afe","1950192f-5d5c-40a4-ae62-6d546f394e85","1a4ea448-cba4-4711-875e-79e8a5460406"].map(pic)}
+ russian:{repo:"sst-nitokin-pcm26-russian",tag:"v1.7",publishedAt:"2026-12-05T08:09:15Z",file:"PCM26_NITOKIN_RU_Setup_v1.7.exe",size:35455111,hash:"14cf57c1fea7f04e3c0d553cb00c1ee09fce67a752ccb2c0af9d316bf9ae6b9b",source:"https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/download/v1.7/PCM26_RU_v1.7_Build.zip",beta:false,images:["95f37211-a73a-46da-a0a8-b3d5c96c5e2f","c06440ce-9b3d-4354-b7d0-3bb7df1ee7b0","84fc0465-c6c8-4d97-bac3-7188ffcf763e"].map(pic)},
+ trainer:{repo:"sst-nitokin-pcm26-trainer",tag:"v0.9.5",publishedAt:"2026-11-29T20:13:14Z",file:"SST_NITOKIN_PCM26_Trainer.exe",size:19991107,hash:"da488fb0cda29193c88b70d6d71b109ee4ef00ad6b3204f95902034f6e29bea6",beta:true,images:["80a1511d-af25-439f-905c-4c44ef69d980","67d2f2d1-d499-4862-9f58-ed1e17178afe","1950192f-5d5c-40a4-ae62-6d546f394e85","1a4ea448-cba4-4711-875e-79e8a5460406"].map(pic)}
 };
 for(const d of Object.values(data)){d.url=github+"/"+d.repo+"/releases/tag/"+d.tag;d.download=github+"/"+d.repo+"/releases/download/"+d.tag+"/"+d.file;d.count=null}
 const icons=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
@@ -18,10 +18,31 @@ const list=(arr,ordered=false)=>'<'+(ordered?'ol':'ul')+'>'+arr.map(s=>'<li>'+es
 const title=s=>'<h3>'+esc(s)+'</h3>';
 const para=s=>'<p>'+esc(s)+'</p>';
 const choiceUrl=choice=>github+"/nitokin-pcm26/issues/new?title="+encodeURIComponent("Project suggestion: "+choice)+"&body="+encodeURIComponent("Game / Игра: "+choice+"\n\nRequested feature / Что нужно:\n");
+function releaseAge(value,lang,now=Date.now()){
+ const date=Date.parse(value||"");if(!Number.isFinite(date))return "";
+ const minutes=Math.floor(Math.max(0,now-date)/60000);
+ if(minutes<1)return lang==="ru"?"Обновлено только что":"Updated just now";
+ const n=minutes<60?minutes:minutes<1440?Math.floor(minutes/60):Math.floor(minutes/1440);
+ const unit=minutes<60?(lang==="ru"?"мин.":"m"):minutes<1440?(lang==="ru"?"ч.":"h"):(lang==="ru"?"д.":"d");
+ return lang==="ru"?"Обновлено "+n+" "+unit+" назад":"Updated "+n+unit+" ago";
+}
+function renderReleaseAges(){
+ for(const key of ["russian","trainer"]){
+  const el=$(key+"-updated"),date=data[key].publishedAt;
+  if(!el)continue;
+  const label=releaseAge(date,language);
+  el.hidden=!label;el.textContent=label;
+  if(label){
+   el.dateTime=date;
+   el.title=new Date(date).toLocaleString(language==="ru"?"ru-RU":"en-US",{dateStyle:"medium",timeStyle:"short"});
+  }else{el.removeAttribute("datetime");el.removeAttribute("title");}
+ }
+}
 function setLanguage(){
  document.documentElement.lang=language;
  $("locale").textContent=language==="ru"?"EN":"RU";
  document.querySelectorAll("[data-ru][data-en]").forEach(el=>el.textContent=el.dataset[language]);
+ renderReleaseAges();
  if(modal.open)render(active);
 }
 $("locale").addEventListener("click",()=>{language=language==="ru"?"en":"ru";try{localStorage.setItem("pcm-language",language)}catch{}setLanguage()});
@@ -94,11 +115,13 @@ async function refresh(key){
  const release=releases.find(r=>!r.draft&&Array.isArray(r.assets)&&r.assets.some(a=>/\.exe$/i.test(a.name)&&safeGithub(a.browser_download_url)));
  if(!release)return;const a=release.assets.find(a=>/\.exe$/i.test(a.name)&&safeGithub(a.browser_download_url));
  if(!safeGithub(release.html_url))return;
- if(key==="russian"&&d.tag==="v1.7"&&!/^v?1\.7(?:$|[.-])/.test(release.tag_name))return;
+ if(d.publishedAt&&release.tag_name!==d.tag&&Date.parse(release.published_at)<Date.parse(d.publishedAt))return;
+ d.publishedAt=release.published_at||null;
  d.tag=release.tag_name;d.file=a.name;d.size=a.size;d.hash=(a.digest||"").replace(/^sha256:/,"");d.url=release.html_url;d.download=a.browser_download_url;d.count=Number.isFinite(a.download_count)?a.download_count:null;d.beta=key==="trainer"?Boolean(release.prerelease||/^v?0\./.test(d.tag)):Boolean(release.prerelease);
  if(key==="russian"){const source=release.assets.find(a=>/build.*\.zip$|source.*\.zip$/i.test(a.name)&&safeGithub(a.browser_download_url));d.source=source?source.browser_download_url:(release.tag_name==="v1.7"?d.source:null);}
  const found=[...String(release.body||"").matchAll(/https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]+/gi)].map(m=>m[0]);if(found.length&&!d.updatedGallery)d.images=[...new Set(found)];
- if(key==="russian"){$("russian-version").textContent="v1.7";$("russian-version").title="Download: "+d.tag;}else $(key+"-version").textContent=(d.beta?"Beta / ":"")+d.tag;
+ if(key==="russian"){$("russian-version").textContent=d.tag;$("russian-version").title="Download: "+d.tag;}else $(key+"-version").textContent=(d.beta?"Beta / ":"")+d.tag;
+ renderReleaseAges();
  if(modal.open&&active===key&&!viewer.open)render(key);
  }catch{/* Static release links remain available if API is unavailable. */}
 }
@@ -109,10 +132,14 @@ async function localRelease(){
   const res=await fetch("./localization-release.json",{cache:"no-cache"});if(!res.ok)return;
   const m=await res.json();
   if(m.tag!=="v1.7"||!safeGithub(m.download)||!safeGithub(m.url)||!safeGithub(m.source)||!/^PCM26[^/]*\.exe$/i.test(m.file)||!Number.isFinite(m.size)||! /^[a-f0-9]{64}$/i.test(m.hash))return;
+  if(m.tag!==d.tag)d.publishedAt=null;
+  if(m.publishedAt&&Number.isFinite(Date.parse(m.publishedAt)))d.publishedAt=m.publishedAt;
   Object.assign(d,{tag:m.tag,file:m.file,size:m.size,hash:m.hash,url:m.url,download:m.download,source:m.source,beta:false});
   if(Array.isArray(m.images)&&m.images.length&&m.images.every(x=>/^assets\/localization-v1\.7\/[a-z0-9-]+\.webp$/.test(x))){d.images=m.images;d.updatedGallery=true;}
   $("russian-version").title="Download: "+d.tag;
+  renderReleaseAges();
   if(modal.open&&active==="russian"&&!viewer.open)render(active);
  }catch{}
 }
 localRelease().then(()=>refresh("russian"));refresh("trainer");
+setInterval(renderReleaseAges,30000);
