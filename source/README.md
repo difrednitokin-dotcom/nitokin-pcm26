@@ -14,7 +14,7 @@
 
 `src/utils/releases.ts` — конфигурация репозиториев и получение даты опубликованных релизов. Используется публичный REST API без токена, кэш 5 минут и относительные даты, обновляемые каждые 30 секунд. Если релиз не опубликован, ссылка на скачивание не показывается. При недоступности API используются предыдущий кэш и известные ссылки на опубликованные EXE, без выдуманного времени. Версии на скриншотах могут отличаться от опубликованных.
 
-Репозитории локализации и трейнера существуют. Имена репозиториев Race Modifier и Russian Flag Fix зарезервированы в конфигурации как планируемые; ссылки включатся после публикации. Не меняйте статус до появления фактического релиза.
+Все четыре репозитория и релиза опубликованы. Резервные данные проверены через GitHub Releases API: [russian v1.7](https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/tag/v1.7) · [trainer v0.9.8](https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-trainer/releases/tag/v0.9.8) · [race-modifier v0.18](https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-race-modifier/releases/tag/v0.18) · [flag-fix v1.0.4](https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-flag-fix/releases/tag/v1.0.4). Предварительные релизы отображаются наряду со стабильными.
 
 ## Публикация
 
