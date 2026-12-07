@@ -991,12 +991,13 @@ exports.sourceAsset = sourceAsset;
 const projects_1 = require("../data/projects");
 const OWNER = 'difrednitokin-dotcom';
 exports.REPOS = { 'pcm26-ru-loc': 'sst-nitokin-pcm26-russian', 'pcm26-trainer': 'sst-nitokin-pcm26-trainer', 'pcm26-race-modifier': 'sst-nitokin-pcm26-race-modifier', 'pcm26-ru-flag-fix': 'sst-nitokin-pcm26-flag-fix' };
-const CACHE = 'sst-pcm26-releases-v2';
+const CACHE = 'sst-pcm26-releases-v3';
 const TTL = 5 * 60000;
 exports.emptyRelease = { exists: false, tag: null, date: null, kind: null, assets: [], releaseUrl: null };
+// Verified against GitHub Releases on 2026-12-07; used only when the API is unavailable.
 exports.baseline = {
-    'pcm26-ru-loc': { ...exports.emptyRelease, exists: true, tag: 'v1.7', releaseUrl: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/tag/v1.7`, assets: [{ name: 'PCM26_NITOKIN_RU_Setup_v1.7.exe', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/download/v1.7/PCM26_NITOKIN_RU_Setup_v1.7.exe`, size: 0 }, { name: 'PCM26_RU_v1.7_Build.zip', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/download/v1.7/PCM26_RU_v1.7_Build.zip`, size: 0 }] },
-    'pcm26-trainer': { ...exports.emptyRelease, exists: true, tag: 'v0.9.4', releaseUrl: `https://github.com/${OWNER}/${exports.REPOS['pcm26-trainer']}/releases/tag/v0.9.4`, assets: [{ name: 'PCM26_Trainer.exe', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-trainer']}/releases/download/v0.9.4/PCM26_Trainer.exe`, size: 0 }] }
+    'pcm26-ru-loc': { ...exports.emptyRelease, exists: true, tag: 'v1.7', date: '2026-12-05T08:09:15Z', kind: 'published', releaseUrl: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/tag/v1.7`, assets: [{ name: 'PCM26_NITOKIN_RU_Setup_v1.7.exe', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/download/v1.7/PCM26_NITOKIN_RU_Setup_v1.7.exe`, size: 35455111 }, { name: 'PCM26_RU_v1.7_Build.zip', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/download/v1.7/PCM26_RU_v1.7_Build.zip`, size: 48720707 }, { name: 'SHA256SUMS-v1.7.txt', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-ru-loc']}/releases/download/v1.7/SHA256SUMS-v1.7.txt`, size: 188 }] },
+    'pcm26-trainer': { ...exports.emptyRelease, exists: true, tag: 'v0.9.5', date: '2026-11-29T20:13:14Z', kind: 'published', releaseUrl: `https://github.com/${OWNER}/${exports.REPOS['pcm26-trainer']}/releases/tag/v0.9.5`, assets: [{ name: 'SST_NITOKIN_PCM26_Trainer.exe', browser_download_url: `https://github.com/${OWNER}/${exports.REPOS['pcm26-trainer']}/releases/download/v0.9.5/SST_NITOKIN_PCM26_Trainer.exe`, size: 19991107 }] }
 };
 function readCache() { try {
     return { ...exports.baseline, ...(JSON.parse(localStorage.getItem(CACHE) || 'null')?.data || {}) };
