@@ -2,7 +2,7 @@ import { ArrowUpRight, Check, ChevronRight, Github } from 'lucide-react';
 import type { Language, ProjectItem } from '../data/projects';
 import { UI_COPY } from '../data/translations';
 import { getCardPreviewFeatures, getProjectBadgeText } from '../utils/hubLogic';
-import {releaseLabel,exeAsset,type ReleaseInfo} from '../utils/releases';
+import {releaseLabel,releaseMarker,exeAsset,type ReleaseInfo} from '../utils/releases';
 import { BrandMark } from './BrandMark';
 
 interface ProjectCardProps {
@@ -16,6 +16,7 @@ export function ProjectCard({ project, lang, onSelect, info, now }: ProjectCardP
   const copy = UI_COPY[lang].projectsSection;
   const badgeText = info?.tag || getProjectBadgeText(project, lang);
   const exe=exeAsset(info);
+  const marker=releaseMarker(info,now);
   const { visible, remainingCount } = getCardPreviewFeatures(project, lang, 5);
 
   return (
@@ -36,7 +37,7 @@ export function ProjectCard({ project, lang, onSelect, info, now }: ProjectCardP
             </div>
           </div>
 
-          <div className="flex flex-col items-end gap-1 min-w-0"><span
+          <div className="flex flex-col items-end gap-1 min-w-0"><div className="release-version-row">{marker&&<span className={`release-marker release-marker-${marker.toLowerCase()}`} title={marker==='NEW'?(lang==='ru'?'Новый проект':'New project'):(lang==='ru'?'Обновление':'Update')}>{marker}</span>}<span
             className={`font-mono-tabular text-xs font-semibold whitespace-nowrap ${
               project.version
                 ? 'text-amber-700 dark:text-amber-400'
@@ -44,7 +45,7 @@ export function ProjectCard({ project, lang, onSelect, info, now }: ProjectCardP
             }`}
           >
             {badgeText}
-          </span><time className="project-time" dateTime={info?.date||undefined} title={info?.date?new Date(info.date).toLocaleString(lang):undefined}>{releaseLabel(info,lang,now)}</time></div>
+          </span></div><time className="project-time" dateTime={info?.date||undefined} title={info?.date?new Date(info.date).toLocaleString(lang):undefined}>{releaseLabel(info,lang,now)}</time></div>
         </div>
 
         {/* Title & concise summary */}
@@ -58,7 +59,7 @@ export function ProjectCard({ project, lang, onSelect, info, now }: ProjectCardP
               {project.title}
             </button>
           </h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><span className={'inline-block h-1.5 w-1.5 rounded-full '+(info?.tag?'bg-emerald-500':'bg-amber-400')}/>{info?.tag?(lang==='ru'?'Опубликован':'Published'):(lang==='ru'?'Готовится публикация':'Preparing release')}{info?.tag&&project.version&&!project.version.startsWith(info.tag)&&<span>· {lang==='ru'?'Новая версия: ':'Preview: '}{project.version}</span>}</div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><span className={'inline-block h-1.5 w-1.5 rounded-full '+(info?.tag?'bg-emerald-500':'bg-amber-400')}/>{info?.tag?(info.kind==='updated'?(lang==='ru'?'Обновлено':'Updated'):(lang==='ru'?'Опубликован':'Published')):(lang==='ru'?'Готовится публикация':'Preparing release')}{info?.tag&&project.version&&!project.version.startsWith(info.tag)&&<span>· {lang==='ru'?'Новая версия: ':'Preview: '}{project.version}</span>}</div>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {project.summary[lang]}
           </p>

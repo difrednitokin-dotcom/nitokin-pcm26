@@ -279,6 +279,7 @@ function ProjectCard({ project, lang, onSelect, info, now }) {
     const copy = translations_1.UI_COPY[lang].projectsSection;
     const badgeText = info?.tag || (0, hubLogic_1.getProjectBadgeText)(project, lang);
     const exe = (0, releases_1.exeAsset)(info);
+    const marker = (0, releases_1.releaseMarker)(info, now);
     const { visible, remainingCount } = (0, hubLogic_1.getCardPreviewFeatures)(project, lang, 5);
     return (react_1.default.createElement("article", { "data-testid": `project-card-${project.id}`, onClick: e => { if (!e.target.closest('a,button'))
             onSelect(project.id); }, className: "liquid-glass liquid-glass-interactive cursor-pointer flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6" },
@@ -290,16 +291,16 @@ function ProjectCard({ project, lang, onSelect, info, now }) {
                     react_1.default.createElement("div", { className: "text-xs font-medium text-slate-500 dark:text-slate-400" },
                         react_1.default.createElement("span", null, project.category[lang]))),
                 react_1.default.createElement("div", { className: "flex flex-col items-end gap-1 min-w-0" },
-                    react_1.default.createElement("span", { className: `font-mono-tabular text-xs font-semibold whitespace-nowrap ${project.version
+                    react_1.default.createElement("div", { className: "release-version-row" }, marker && react_1.default.createElement("span", { className: "release-marker release-marker-" + marker.toLowerCase(), title: marker === "NEW" ? (lang === "ru" ? "Новый проект" : "New project") : (lang === "ru" ? "Обновление" : "Update") }, marker), react_1.default.createElement("span", { className: `font-mono-tabular text-xs font-semibold whitespace-nowrap ${project.version
                             ? 'text-amber-700 dark:text-amber-400'
-                            : 'text-slate-600 dark:text-slate-300'}` }, badgeText),
+                            : 'text-slate-600 dark:text-slate-300'}` }, badgeText)),
                     react_1.default.createElement("time", { className: "project-time", dateTime: info?.date || undefined, title: info?.date ? new Date(info.date).toLocaleString(lang) : undefined }, (0, releases_1.releaseLabel)(info, lang, now)))),
             react_1.default.createElement("div", { className: "mt-4" },
                 react_1.default.createElement("h3", { className: "font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl" },
                     react_1.default.createElement("button", { type: "button", onClick: () => onSelect(project.id), className: "cursor-pointer text-left transition-colors hover:text-amber-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 dark:hover:text-amber-400" }, project.title)),
                 react_1.default.createElement("div", { className: "mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400" },
                     react_1.default.createElement("span", { className: 'inline-block h-1.5 w-1.5 rounded-full ' + (info?.tag ? 'bg-emerald-500' : 'bg-amber-400') }),
-                    info?.tag ? (lang === 'ru' ? 'Опубликован' : 'Published') : (lang === 'ru' ? 'Готовится публикация' : 'Preparing release'),
+                    info?.tag ? (info.kind === 'updated' ? (lang === 'ru' ? 'Обновлено' : 'Updated') : (lang === 'ru' ? 'Опубликован' : 'Published')) : (lang === 'ru' ? 'Готовится публикация' : 'Preparing release'),
                     info?.tag && project.version && !project.version.startsWith(info.tag) && react_1.default.createElement("span", null,
                         "\u00B7 ",
                         lang === 'ru' ? 'Новая версия: ' : 'Preview: ',
@@ -984,6 +985,7 @@ exports.baseline = exports.emptyRelease = exports.REPOS = void 0;
 exports.readCache = readCache;
 exports.formatRelative = formatRelative;
 exports.releaseLabel = releaseLabel;
+exports.releaseMarker = releaseMarker;
 exports.dateFromRelease = dateFromRelease;
 exports.refreshReleases = refreshReleases;
 exports.exeAsset = exeAsset;
@@ -991,7 +993,7 @@ exports.sourceAsset = sourceAsset;
 const projects_1 = require("../data/projects");
 const OWNER = 'difrednitokin-dotcom';
 exports.REPOS = { 'pcm26-ru-loc': 'sst-nitokin-pcm26-russian', 'pcm26-trainer': 'sst-nitokin-pcm26-trainer', 'pcm26-race-modifier': 'sst-nitokin-pcm26-race-modifier', 'pcm26-ru-flag-fix': 'sst-nitokin-pcm26-flag-fix' };
-const CACHE = 'sst-pcm26-releases-v4';
+const CACHE = 'sst-pcm26-releases-v5';
 const TTL = 5 * 60000;
 exports.emptyRelease = { exists: false, tag: null, date: null, kind: null, assets: [], releaseUrl: null };
 // Verified against GitHub Releases on 2026-12-07; used only when the API is unavailable.
@@ -1000,7 +1002,7 @@ exports.baseline = {
     "exists": true,
     "tag": "v1.7",
     "date": "2026-12-05T08:09:15Z",
-    "kind": "published",
+    "kind": "updated",
     "releaseUrl": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/tag/v1.7",
     "assets": [
       {
@@ -1024,7 +1026,7 @@ exports.baseline = {
     "exists": true,
     "tag": "v0.9.8",
     "date": "2026-12-07T19:20:09Z",
-    "kind": "published",
+    "kind": "updated",
     "releaseUrl": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-trainer/releases/tag/v0.9.8",
     "assets": [
       {
@@ -1115,11 +1117,17 @@ function releaseLabel(info, lang, now = Date.now()) {
     const prefix = info.kind === 'published' ? (lang === 'ru' ? 'Опубликовано' : 'Published') : info.kind === 'repository' ? (lang === 'ru' ? 'Репозиторий обновлён' : 'Repository updated') : (lang === 'ru' ? 'Обновлено' : 'Updated');
     return `${prefix} ${formatRelative(info.date, lang, now)}`;
 }
-function dateFromRelease(r) {
+function releaseMarker(info, now = Date.now()) {
+    if (!info?.tag || !info.date) return null;
+    const age = now - Date.parse(info.date);
+    if (!Number.isFinite(age) || age < 0 || age >= 7 * 86400000) return null;
+    return info.kind === 'published' ? 'NEW' : info.kind === 'updated' ? 'UPD' : null;
+}
+function dateFromRelease(r, hasOlder = false) {
     const published = r.published_at;
     const dates = [r.updated_at, ...(r.assets || []).map((a) => a.updated_at)].filter((d) => typeof d === 'string' && Number.isFinite(Date.parse(d)));
     const latest = dates.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-    return latest && published && Date.parse(latest) > Date.parse(published) + 60000 ? { date: latest, kind: 'updated' } : { date: published || null, kind: published ? 'published' : null };
+    return latest && published && Date.parse(latest) > Date.parse(published) + 60000 ? { date: latest, kind: 'updated' } : { date: published || null, kind: published ? (hasOlder ? 'updated' : 'published') : null };
 }
 async function get(path) { return fetch(`https://api.github.com/repos/${OWNER}/${path}`, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(9000) }); }
 async function refreshReleases() {
@@ -1136,10 +1144,11 @@ async function refreshReleases() {
             const response = await get(`${slug}/releases?per_page=10`);
             if (response.ok) {
                 const list = await response.json();
-                const r = Array.isArray(list) ? list.filter(x => !x.draft && x.published_at).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0] : null;
+                const history = Array.isArray(list) ? list.filter(x => !x.draft && x.published_at).sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at)) : [];
+                const r = history[0];
                 if (r) {
                     const assets = (r.assets || []).filter((a) => typeof a.browser_download_url === 'string' && a.browser_download_url.startsWith(`https://github.com/${OWNER}/${slug}/releases/download/`)).map((a) => ({ name: a.name, browser_download_url: a.browser_download_url, size: a.size }));
-                    return [p.id, { exists: true, tag: r.tag_name, releaseUrl: r.html_url, assets, ...dateFromRelease(r) }];
+                    return [p.id, { exists: true, tag: r.tag_name, releaseUrl: r.html_url, assets, ...dateFromRelease(r, history.length > 1 || exports.baseline[p.id]?.kind === 'updated') }];
                 }
             }
             else if (response.status !== 404) {

@@ -1595,3 +1595,11 @@
     }
   }
 }
+
+/* Compact release markers, aligned with the version in the top-right corner. */
+.release-version-row{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.release-marker{display:inline-flex;align-items:center;justify-content:center;padding:2px 5px;border:1px solid currentColor;border-radius:4px;font-size:9px;font-weight:700;line-height:1;letter-spacing:.04em}
+.release-marker-new{color:#047857;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.32)}
+.release-marker-upd{color:#a16207;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.35)}
+.dark .release-marker-new{color:#6ee7b7}
+.dark .release-marker-upd{color:#fcd34d}

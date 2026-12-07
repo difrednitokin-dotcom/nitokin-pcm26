@@ -4,7 +4,7 @@ export type ReleaseInfo = {exists:boolean; tag:string|null; date:string|null; ki
 export type ReleaseMap = Record<string, ReleaseInfo>;
 const OWNER='difrednitokin-dotcom';
 export const REPOS:Record<string,string> = {'pcm26-ru-loc':'sst-nitokin-pcm26-russian','pcm26-trainer':'sst-nitokin-pcm26-trainer','pcm26-race-modifier':'sst-nitokin-pcm26-race-modifier','pcm26-ru-flag-fix':'sst-nitokin-pcm26-flag-fix'};
-const CACHE='sst-pcm26-releases-v4';
+const CACHE='sst-pcm26-releases-v5';
 const TTL=5*60_000;
 export const emptyRelease:ReleaseInfo={exists:false,tag:null,date:null,kind:null,assets:[],releaseUrl:null};
 // Verified against GitHub Releases on 2026-12-07; used only when the API is unavailable.
@@ -13,7 +13,7 @@ export const baseline:ReleaseMap={
     "exists": true,
     "tag": "v1.7",
     "date": "2026-12-05T08:09:15Z",
-    "kind": "published",
+    "kind": "updated",
     "releaseUrl": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-russian/releases/tag/v1.7",
     "assets": [
       {
@@ -37,7 +37,7 @@ export const baseline:ReleaseMap={
     "exists": true,
     "tag": "v0.9.8",
     "date": "2026-12-07T19:20:09Z",
-    "kind": "published",
+    "kind": "updated",
     "releaseUrl": "https://github.com/difrednitokin-dotcom/sst-nitokin-pcm26-trainer/releases/tag/v0.9.8",
     "assets": [
       {
@@ -118,10 +118,16 @@ export function releaseLabel(info:ReleaseInfo|undefined,lang:Language,now=Date.n
  const prefix=info.kind==='published'?(lang==='ru'?'Опубликовано':'Published'):info.kind==='repository'?(lang==='ru'?'Репозиторий обновлён':'Repository updated'):(lang==='ru'?'Обновлено':'Updated');
  return `${prefix} ${formatRelative(info.date,lang,now)}`;
 }
-export function dateFromRelease(r:any):Pick<ReleaseInfo,'date'|'kind'> {
+export function releaseMarker(info:ReleaseInfo|undefined,now=Date.now()):'NEW'|'UPD'|null {
+ if(!info?.tag||!info.date)return null;
+ const age=now-Date.parse(info.date);
+ if(!Number.isFinite(age)||age<0||age>=7*86400000)return null;
+ return info.kind==='published'?'NEW':info.kind==='updated'?'UPD':null;
+}
+export function dateFromRelease(r:any,hasOlder=false):Pick<ReleaseInfo,'date'|'kind'> {
  const published=r.published_at; const dates=[r.updated_at,...(r.assets||[]).map((a:any)=>a.updated_at)].filter((d:any)=>typeof d==='string'&&Number.isFinite(Date.parse(d)));
  const latest=dates.sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
- return latest&&published&&Date.parse(latest)>Date.parse(published)+60000?{date:latest,kind:'updated'}:{date:published||null,kind:published?'published':null};
+ return latest&&published&&Date.parse(latest)>Date.parse(published)+60000?{date:latest,kind:'updated'}:{date:published||null,kind:published?(hasOlder?'updated':'published'):null};
 }
 async function get(path:string){return fetch(`https://api.github.com/repos/${OWNER}/${path}`,{headers:{Accept:'application/vnd.github+json'},signal:AbortSignal.timeout(9000)})}
 export async function refreshReleases():Promise<ReleaseMap> {
@@ -129,8 +135,8 @@ export async function refreshReleases():Promise<ReleaseMap> {
  const results=await Promise.all(PROJECTS.map(async p=>{
   const slug=REPOS[p.id];try{
    const response=await get(`${slug}/releases?per_page=10`);
-   if(response.ok){const list=await response.json();const r=Array.isArray(list)?list.filter(x=>!x.draft&&x.published_at).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at))[0]:null;
-    if(r){const assets=(r.assets||[]).filter((a:any)=>typeof a.browser_download_url==='string'&&a.browser_download_url.startsWith(`https://github.com/${OWNER}/${slug}/releases/download/`)).map((a:any)=>({name:a.name,browser_download_url:a.browser_download_url,size:a.size}));return [p.id,{exists:true,tag:r.tag_name,releaseUrl:r.html_url,assets,...dateFromRelease(r)}] as const;}
+   if(response.ok){const list=await response.json();const history=Array.isArray(list)?list.filter(x=>!x.draft&&x.published_at).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)):[];const r=history[0];
+    if(r){const assets=(r.assets||[]).filter((a:any)=>typeof a.browser_download_url==='string'&&a.browser_download_url.startsWith(`https://github.com/${OWNER}/${slug}/releases/download/`)).map((a:any)=>({name:a.name,browser_download_url:a.browser_download_url,size:a.size}));return [p.id,{exists:true,tag:r.tag_name,releaseUrl:r.html_url,assets,...dateFromRelease(r,history.length>1||baseline[p.id]?.kind==='updated')}] as const;}
    }else if(response.status!==404){return [p.id,cached[p.id]||emptyRelease] as const;}
    const repo=await get(slug);if(repo.ok){const data=await repo.json();return [p.id,{...emptyRelease,exists:true,date:data.pushed_at||null,kind:'repository'}] as const;}
    if(repo.status===404&&!baseline[p.id])return [p.id,emptyRelease] as const;

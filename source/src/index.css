@@ -168,3 +168,11 @@
 @keyframes showcase-in{from{opacity:.35;transform:translateX(5px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.showcase{padding:.8rem;margin-bottom:1.25rem}.showcase-main{grid-template-columns:1fr;gap:.25rem;min-height:0}.showcase-copy{padding:.5rem .3rem}.showcase-copy h2{margin:.35rem 0}.showcase-details{margin-top:.5rem}.showcase-picture{height:240px;padding:6px}.showcase-nav{gap:.3rem}.showcase-head{gap:.35rem}.showcase-nav>span{display:none}}
 @media(prefers-reduced-motion:reduce){.showcase-picture img{animation:none}}
+
+/* Compact release markers, aligned with the version in the top-right corner. */
+.release-version-row{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.release-marker{display:inline-flex;align-items:center;justify-content:center;padding:2px 5px;border:1px solid currentColor;border-radius:4px;font-size:9px;font-weight:700;line-height:1;letter-spacing:.04em}
+.release-marker-new{color:#047857;background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.32)}
+.release-marker-upd{color:#a16207;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.35)}
+.dark .release-marker-new{color:#6ee7b7}
+.dark .release-marker-upd{color:#fcd34d}
