@@ -59,7 +59,7 @@ export function ProjectCard({ project, lang, onSelect, info, now }: ProjectCardP
               {project.title}
             </button>
           </h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><span className={'inline-block h-1.5 w-1.5 rounded-full '+(info?.tag?'bg-emerald-500':'bg-amber-400')}/>{info?.tag?(info.kind==='updated'?(lang==='ru'?'Обновлено':'Updated'):(lang==='ru'?'Опубликован':'Published')):(lang==='ru'?'Готовится публикация':'Preparing release')}{info?.tag&&project.version&&!project.version.startsWith(info.tag)&&<span>· {lang==='ru'?'Новая версия: ':'Preview: '}{project.version}</span>}</div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"><span className={'inline-block h-1.5 w-1.5 rounded-full '+(info?.tag?'bg-emerald-500':'bg-amber-400')}/>{info?.tag?(info.kind==='updated'?(lang==='ru'?'Обновлено':'Updated'):(lang==='ru'?'Опубликовано' : 'Published')):(lang==='ru'?'Готовится публикация':'Preparing release')}{info?.tag&&project.version&&!project.version.startsWith(info.tag)&&<span>· {lang==='ru'?'Новая версия: ':'Preview: '}{project.version}</span>}</div>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
             {project.summary[lang]}
           </p>

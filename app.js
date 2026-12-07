@@ -300,7 +300,7 @@ function ProjectCard({ project, lang, onSelect, info, now }) {
                     react_1.default.createElement("button", { type: "button", onClick: () => onSelect(project.id), className: "cursor-pointer text-left transition-colors hover:text-amber-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 dark:hover:text-amber-400" }, project.title)),
                 react_1.default.createElement("div", { className: "mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400" },
                     react_1.default.createElement("span", { className: 'inline-block h-1.5 w-1.5 rounded-full ' + (info?.tag ? 'bg-emerald-500' : 'bg-amber-400') }),
-                    info?.tag ? (info.kind === 'updated' ? (lang === 'ru' ? 'Обновлено' : 'Updated') : (lang === 'ru' ? 'Опубликован' : 'Published')) : (lang === 'ru' ? 'Готовится публикация' : 'Preparing release'),
+                    info?.tag ? (info.kind === 'updated' ? (lang === 'ru' ? 'Обновлено' : 'Updated') : (lang === 'ru' ? 'Опубликовано' : 'Published')) : (lang === 'ru' ? 'Готовится публикация' : 'Preparing release'),
                     info?.tag && project.version && !project.version.startsWith(info.tag) && react_1.default.createElement("span", null,
                         "\u00B7 ",
                         lang === 'ru' ? 'Новая версия: ' : 'Preview: ',
