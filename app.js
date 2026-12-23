@@ -564,6 +564,7 @@ exports.SCREENSHOTS = {
     'pcm26-trainer': './assets/screenshots/trainer.webp',
     'pcm26-race-modifier': './assets/screenshots/race-modifier.webp',
     'pcm26-ru-flag-fix': './assets/screenshots/flag-fix.webp',
+    'pcm-editor-pro': 'https://raw.githubusercontent.com/difrednitokin-dotcom/PCM-Editor-Pro/main/screenshots/01-dashboard.webp',
 };
 exports.SOCIAL_LINKS = {
     github: 'https://github.com/difrednitokin-dotcom',
@@ -573,6 +574,21 @@ exports.SOCIAL_LINKS = {
     community: 'https://pcm-online.net.ru/',
 };
 exports.PROJECTS = [
+    {
+        id: 'pcm-editor-pro',
+        order: 5,
+        title: 'PCM Editor Pro',
+        category: { ru: 'Редактор баз данных', en: 'Database Editor' },
+        summary: { ru: 'Визуальный редактор гонщиков, команд и баз CDB.', en: 'Visual rider, team and CDB database editor.' },
+        description: { ru: 'PCM Editor Pro by Tin Niko Ξ NITOKIN — отдельный редактор базы данных и карьеры Pro Cycling Manager 2026. Таблицы DBase Pro, карточки гонщиков и команд, поиск, редактирование записей и резервное копирование перед сохранением.', en: 'PCM Editor Pro by Tin Niko Ξ NITOKIN — a standalone database and career editor for Pro Cycling Manager 2026, featuring DBase Pro tables, visual rider and team profiles, search, record editing and backup-oriented saving.' },
+        version: 'v1.0',
+        statusNote: null,
+        authors: { ru: 'Tin Niko Ξ NITOKIN', en: 'Tin Niko Ξ NITOKIN' },
+        compatibility: { ru: 'Pro Cycling Manager 2026 · Windows x64', en: 'Pro Cycling Manager 2026 · Windows x64' },
+        features: { ru: ['Просмотр и редактирование таблиц CDB.', 'Отдельные визуальные карточки гонщиков и команд.', 'Поиск и фильтрация записей.', 'Инструменты редактирования карьеры.', 'Резервное копирование перед изменениями.', 'Автоматическая загрузка актуальной версии с GitHub Releases.'], en: ['Browse and edit CDB tables.', 'Dedicated visual rider and team profiles.', 'Search and filter records.', 'Career editing tools.', 'Backup-oriented workflow.', 'Latest release automatically fetched from GitHub.'] },
+        githubUrl: 'https://github.com/difrednitokin-dotcom/PCM-Editor-Pro',
+        releasesUrl: 'https://github.com/difrednitokin-dotcom/PCM-Editor-Pro/releases',
+    },
     {
         id: 'pcm26-ru-loc',
         order: 1,
@@ -992,12 +1008,13 @@ exports.exeAsset = exeAsset;
 exports.sourceAsset = sourceAsset;
 const projects_1 = require("../data/projects");
 const OWNER = 'difrednitokin-dotcom';
-exports.REPOS = { 'pcm26-ru-loc': 'sst-nitokin-pcm26-russian', 'pcm26-trainer': 'sst-nitokin-pcm26-trainer', 'pcm26-race-modifier': 'sst-nitokin-pcm26-race-modifier', 'pcm26-ru-flag-fix': 'sst-nitokin-pcm26-flag-fix' };
+exports.REPOS = { 'pcm26-ru-loc': 'sst-nitokin-pcm26-russian', 'pcm26-trainer': 'sst-nitokin-pcm26-trainer', 'pcm26-race-modifier': 'sst-nitokin-pcm26-race-modifier', 'pcm26-ru-flag-fix': 'sst-nitokin-pcm26-flag-fix', 'pcm-editor-pro': 'PCM-Editor-Pro' };
 const CACHE = 'sst-pcm26-releases-v5';
 const TTL = 5 * 60000;
 exports.emptyRelease = { exists: false, tag: null, date: null, kind: null, assets: [], releaseUrl: null };
 // Verified against GitHub Releases on 2026-12-07; used only when the API is unavailable.
 exports.baseline = {
+  "pcm-editor-pro": { "exists": true, "tag": "v1.0", "date": "2026-12-23T15:21:53Z", "kind": "published", "releaseUrl": "https://github.com/difrednitokin-dotcom/PCM-Editor-Pro/releases/tag/v1.0", "assets": [{ "name": "PCMEditorPro.exe", "browser_download_url": "https://github.com/difrednitokin-dotcom/PCM-Editor-Pro/releases/download/v1.0/PCMEditorPro.exe", "size": 8458240 }] },
   "pcm26-ru-loc": {
     "exists": true,
     "tag": "v1.7",
